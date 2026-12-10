@@ -34,3 +34,36 @@ function paparMenu() {
 }
 
 document.addEventListener("DOMContentLoaded", paparMenu);
+
+// ---------- Bahagian PWA ----------
+
+// 1. Daftar service worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then((reg) => console.log("sw.js didaftarkan, skop:", reg.scope))
+      .catch((err) => console.error("Pendaftaran sw.js gagal:", err));
+  });
+}
+
+// 2. Maklumkan status talian
+let masaToast;
+function tunjukToast(mesej, kekal = false) {
+  const el = document.getElementById("toast");
+  el.textContent = mesej;
+  el.hidden = false;
+  clearTimeout(masaToast);
+  if (!kekal) masaToast = setTimeout(() => (el.hidden = true), 3000);
+}
+
+window.addEventListener("offline", () =>
+  tunjukToast("Luar talian. Fail dimuat dari cache oleh sw.js.", true)
+);
+window.addEventListener("online", () => tunjukToast("Kembali dalam talian."));
+
+if (!navigator.onLine) {
+  document.addEventListener("DOMContentLoaded", () =>
+    tunjukToast("Luar talian. Fail dimuat dari cache oleh sw.js.", true)
+  );
+}
