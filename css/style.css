@@ -1,0 +1,53 @@
+:root {
+  --biru: #0b72b9;
+  --biru-gelap: #095a94;
+  --latar: #f2f5fa;
+  --kad: #ffffff;
+  --teks: #1b2430;
+  --teks-lembut: #5b6675;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--biru);
+  color: #fff;
+  position: sticky;
+  top: 0;
+}
+
+.logo { width: 38px; height: 38px; border-radius: 10px; }
+.topbar h1 { font-size: 1.2rem; font-weight: 700; }
+
+.content { max-width: 480px; margin: 0 auto; padding: 20px 16px 32px; }
+
+.tarikh { color: var(--teks-lembut); font-size: 0.95rem; margin-bottom: 14px; }
+h2 { font-size: 1.2rem; margin-bottom: 12px; }
+
+.menu { list-style: none; display: grid; gap: 10px; }
+
+.menu li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--kad);
+  padding: 14px 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(15, 30, 60, 0.08);
+}
+
+.menu .nama { font-size: 1rem; }
+.menu .harga { font-weight: 700; color: var(--biru); }
+
+.nota { margin-top: 14px; font-size: 0.8rem; color: var(--teks-lembut); }
